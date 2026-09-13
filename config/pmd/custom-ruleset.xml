@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<ruleset name="Custom Rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd"
+>
+    <description>
+        Custom rules to use on the project. The source of rule sets can be found here:
+        https://github.com/pmd/pmd/tree/master/pmd-java/src/main/resources/category/java
+    </description>
+    <rule ref="category/java/bestpractices.xml">
+        <!-- LeetCode always uses arrays, never varargs -->
+        <exclude name="UseVarargs"/>
+    </rule>
+    <rule ref="category/java/codestyle.xml">
+        <!-- LeetCode often uses short variable names -->
+        <exclude name="ShortVariable"/>
+
+        <!-- Having multiple return statements per method is fine -->
+        <exclude name="OnlyOneReturn"/>
+
+        <!-- LeetCode doesn't use final arguments -->
+        <exclude name="MethodArgumentCouldBeFinal"/>
+
+        <!-- LeetCode classes usually don't include a class constructor -->
+        <exclude name="AtLeastOneConstructor"/>
+    </rule>
+    <rule ref="category/java/design.xml">
+        <!-- Nonsensical rule -->
+        <exclude name="LoosePackageCoupling"/>
+
+        <!-- LeetCode uses a public method in a package-private class -->
+        <exclude name="PublicMemberInNonPublicType"/>
+
+        <!-- LeetCode solutions will often have a high cyclomatic complexity -->
+        <exclude name="CyclomaticComplexity"/>
+    </rule>
+    <rule ref="category/java/documentation.xml"/>
+    <rule ref="category/java/documentation.xml/CommentRequired">
+        <properties>
+            <property name="fieldCommentRequirement" value="ignored"/>
+            <property name="publicMethodCommentRequirement" value="ignored"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/documentation.xml/CommentSize">
+        <properties>
+            <!-- The default 6 lines is way too little -->
+            <property name="maxLines" value="25"/>
+
+            <!-- Taken from the Google Checkstyle configuration -->
+            <property name="maxLineLength" value="100"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/errorprone.xml"/>
+    <rule ref="category/java/multithreading.xml"/>
+    <rule ref="category/java/performance.xml"/>
+    <rule ref="category/java/security.xml"/>
+</ruleset>
